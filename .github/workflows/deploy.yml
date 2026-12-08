@@ -1,17 +1,16 @@
-name: Validate & Deploy Portfolio to Cloudflare Pages
+name: Validate Portfolio HTML & Links
 
 on:
   push:
     branches:
       - main
-  workflow_dispatch:
+  pull_request:
 
 permissions:
   contents: read
-  deployments: write
 
 jobs:
-  validate-and-deploy:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -48,10 +47,3 @@ jobs:
               sys.exit(1)
           print(f"Validated {len(files)} HTML files — 0 broken local links.")
           EOF
-
-      - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: 74feb86e1313d31e01787a8ccfb02d0b
-          command: pages deploy . --project-name=ammar-hammad --branch=main
