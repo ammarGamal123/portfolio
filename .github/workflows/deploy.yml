@@ -1,0 +1,57 @@
+name: Validate & Deploy Portfolio to Cloudflare Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  validate-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate HTML files and local asset links
+        run: |
+          python3 - <<'EOF'
+          import os, re, sys
+          files = [
+              "index.html",
+              "cv.html",
+              "404.html",
+              "work/tracktoimprove.html",
+              "work/tracktoimprove-preview.html",
+              "work/ammar-pos.html",
+          ]
+          missing = []
+          for f in files:
+              if not os.path.exists(f):
+                  missing.append((f, "FILE_MISSING", f))
+                  continue
+              txt = open(f, encoding="utf-8").read()
+              base = os.path.dirname(f)
+              for m in re.finditer(r'(?:href|src|data-shot-src)="([^"]+)"', txt):
+                  u = m.group(1)
+                  if u.startswith(("http", "mailto:", "tel:", "#")):
+                      continue
+                  u_clean = u.split("#")[0].lstrip("/") if u.startswith("/") else os.path.normpath(os.path.join(base, u.split("#")[0]))
+                  if u_clean and not os.path.exists(u_clean):
+                      missing.append((f, u, u_clean))
+          if missing:
+              print("Broken local links found:", missing)
+              sys.exit(1)
+          print(f"Validated {len(files)} HTML files — 0 broken local links.")
+          EOF
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 74feb86e1313d31e01787a8ccfb02d0b
+          command: pages deploy . --project-name=ammar-hammad --branch=main

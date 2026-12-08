@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Ammar Hammad</title>
+  <meta name="description" content="Ammar Hammad — .NET Backend Developer. Production experience with ASP.NET Core, EF Core, PostgreSQL, SQL Server, Clean Architecture, and CQRS." />
+  <meta name="theme-color" content="#070b12" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var t = localStorage.getItem("theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) { }
+    })();
+  </script>
+</head>
+<body class="cv-page">
+  <a class="skip-link" href="#cv">Skip to CV</a>
+
+  <div class="cv-toolbar">
+    <a class="backlink" href="index.html" data-i18n-html="cv.back"><span aria-hidden="true">←</span> Back to portfolio</a>
+    <div class="cv-actions">
+      <button class="lang-toggle" type="button" data-lang-toggle aria-label="التبديل إلى العربية" title="التبديل إلى العربية">عربي</button>
+      <a class="btn btn-outline btn-sm" href="work/ammar-pos.html" data-i18n="cv.cases">Case studies</a>
+      <a class="btn btn-gold btn-sm" href="assets/Ammar-Hammad-CV.pdf" download="Ammar-Hammad-CV.pdf" data-i18n="cv.pdf">Download PDF ↓</a>
+      <button class="btn btn-outline btn-sm" type="button" data-print data-i18n="cv.print">Print</button>
+    </div>
+  </div>
+
+  <main class="cv-sheet" id="cv">
+    <header class="cv-header">
+      <div>
+        <h1 class="cv-name">Ammar Hammad</h1>
+        <p class="cv-role">.NET Backend Engineer · ASP.NET Core · Clean Architecture</p>
+        <p class="cv-contact">
+          <a href="tel:+201153751600">+20 115 375 1600</a>
+          <a href="mailto:contact.dev.ammar@gmail.com">contact.dev.ammar@gmail.com</a>
+          <a href="https://ammar-hammad.dev/" target="_blank" rel="noopener">ammar-hammad.dev</a>
+          <a href="https://www.linkedin.com/in/ammar-hammad/" target="_blank" rel="noopener">linkedin.com/in/ammar-hammad</a>
+          <a href="https://github.com/ammarGamal123" target="_blank" rel="noopener">github.com/ammarGamal123</a>
+          <span>6th of October, Egypt</span>
+        </p>
+      </div>
+      <span class="cv-badge" data-i18n="cv.badge">Open to roles &amp; freelance</span>
+    </header>
+
+    <section class="cv-section">
+      <h2 data-i18n="cv.h.summary">Professional Summary</h2>
+      <p class="cv-summary">
+        .NET Backend Engineer with <strong>1+ year of production experience</strong> designing and shipping
+        scalable <strong>RESTful APIs</strong>, multi-tenant SaaS platforms, and payment gateway integrations
+        using <strong>C#, ASP.NET Core, Entity Framework Core, Dapper, PostgreSQL, and SQL Server</strong>.
+        Currently at Araib, integrating the Moyasar payment gateway and delivering subscription and accounting
+        modules on a multi-branch POS platform. Independently architected and shipped two flagship production
+        systems totaling <strong>1,270 automated tests</strong> — including a live 107-endpoint SaaS backend
+        (TrackToImprove / Taraqqi) with public Scalar OpenAPI docs and full CI/CD, plus a live restaurant POS ERP (AMMAR POS v0.3.5) with
+        sub-millisecond SQLite WAL queries and a SHA-256 hash-chained forensic audit trail. Strong Computer
+        Science foundation with <strong>2,000+ algorithmic problems solved</strong>.
+      </p>
+    </section>
+
+    <section class="cv-section">
+      <h2 data-i18n="cv.h.exp">Experience</h2>
+
+      <div class="cv-item">
+        <div class="cv-item-head">
+          <div>
+            <span class="cv-item-title">Backend .NET Developer</span> — <span class="cv-item-sub">Araib</span>
+          </div>
+          <span class="cv-period">Jun 2026 — Present · 6th of October, Egypt · On-site</span>
+        </div>
+        <ul class="cv-list">
+          <li>Engineering backend features for a production <strong>multi-tenant, multi-branch POS platform</strong> built with ASP.NET Core and Clean Architecture across Sales, Inventory, Accounting, Promotions, and Loyalty modules.</li>
+          <li>Integrated the <strong>Moyasar payment gateway</strong> end-to-end — service-layer adapters, API contracts, webhook/callback verification, and complete payment-flow validation for production rollout.</li>
+          <li>Developing and shipping <strong>Subscription, Subscription Plan, and Payment</strong> modules; diagnosing and resolving production issues to maintain high availability and data integrity.</li>
+          <li>Working with <strong>PostgreSQL, Dapper, and EF Core</strong> on retail workflows including sales invoices, purchase cycles, and automated accounting journal entries.</li>
+        </ul>
+      </div>
+
+      <div class="cv-item">
+        <div class="cv-item-head">
+          <div>
+            <span class="cv-item-title">Back End Developer</span> — <span class="cv-item-sub">Automac for Industrial Solutions</span>
+          </div>
+          <span class="cv-period">Sep 2025 — May 2026 · 6th of October, Egypt · On-site</span>
+        </div>
+        <ul class="cv-list">
+          <li>Designed and implemented the complete <strong>backend architecture for WinForms desktop applications</strong> in C#/.NET — secure APIs, service layers, and maintainable business logic across the SDLC.</li>
+          <li>Architected and optimized <strong>SQL Server database schemas, indexes, and queries</strong> to ensure reliable, low-latency data flow for business-critical operations.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <h2 data-i18n="cv.h.projects">Projects</h2>
+
+      <div class="cv-item">
+        <div class="cv-item-head">
+          <div><span class="cv-item-title">TrackToImprove (Taraqqi · ترقّي)</span> — <span class="cv-item-sub">EdTech SaaS · Live API</span></div>
+          <span class="cv-period">2025 — 2026</span>
+        </div>
+        <p class="cv-stack">.NET 9 · ASP.NET Core Web API · Scalar / OpenAPI · CQRS / MediatR · EF Core · SQL Server · Hangfire · xUnit · GitHub Actions</p>
+        <ul class="cv-list">
+          <li><strong>Sole backend architect</strong> of a production-grade EdTech SaaS platform; live API docs publicly inspectable at <a href="https://track2improve-v1.runasp.net/scalar/v1" target="_blank" rel="noopener"><code>track2improve-v1.runasp.net/scalar/v1</code></a>.</li>
+          <li>Engineered <strong>107 live RESTful endpoints</strong> across 7 API domains with <strong>93 CQRS use cases</strong> (44 commands, 49 queries), unified <code>{ data, meta }</code> response envelopes, and <strong>RFC 9457 ProblemDetails</strong> error contracts via Clean Architecture, MediatR, and FluentValidation.</li>
+          <li>Implemented multi-role JWT authentication with access/refresh token rotation, FCM push-token lifecycle, Hangfire background jobs, IMemoryCache, per-role rate limiting, and full <strong>EN/AR localization</strong>.</li>
+          <li>Delivered <strong>977 automated tests</strong> (968 unit/integration + 9 SQL Server) using xUnit, Moq, and FluentAssertions; automated build, test, and deployment via GitHub Actions CI/CD to MonsterASP.</li>
+        </ul>
+      </div>
+
+      <div class="cv-item">
+        <div class="cv-item-head">
+          <div><span class="cv-item-title">AMMAR POS (v0.3.5)</span> — <span class="cv-item-sub">Live Production Client System · Restaurant ERP</span></div>
+          <span class="cv-period">2025 — 2026 · Production</span>
+        </div>
+        <p class="cv-stack">.NET 10 LTS · C# 13 · WinForms · SQLite WAL · Dapper · Clean Architecture · CQRS · SHA-256 Audit · ESC/POS</p>
+        <ul class="cv-list">
+          <li>Solo architect and developer of an offline-first desktop POS and restaurant ERP running live in production at «<span lang="ar">هيما كباب</span>» (Hima Kabab) across 196 C# source files and 4 Clean Architecture layers.</li>
+          <li>Engineered sub-millisecond SQLite WAL persistence (<strong>0.45 ms warm dashboard load</strong>, <strong>0.02 ms warm indexed queries</strong>), 64-bit integer piastres financials, DB-level double-payment protection triggers, and an append-only <strong>SHA-256 hash-chained audit trail</strong> (<code>AUDIT_IMMUTABLE</code>).</li>
+          <li>Built Arabic RTL UI, fractional-weight ordering (⅛ / ¼ / ⅓ / ½ / 1 kg), 17-table floor plan, delivery/takeaway channels, blind Z-report reconciliation, recipe inventory deduction, and dual 80mm thermal printing (<strong>0.0% failure/timeout rate</strong> across 120 hardware benchmark runs) — verified by <strong>293 passing automated tests (100%)</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="cv-item">
+        <div class="cv-item-head">
+          <div><span class="cv-item-title">YOLO Object Detection Engine</span> — <span class="cv-item-sub">Open-Source Side Project</span></div>
+          <span class="cv-period">Apr 2026</span>
+        </div>
+        <p class="cv-stack">C# · .NET 8 · ONNX Runtime · OpenCV · Clean Architecture</p>
+        <ul class="cv-list">
+          <li>Designed a 4-layer Clean Architecture integrating YOLO ONNX models for webcam, image, and batch inference with a preprocessing, tensor, and NMS pipeline plus live FPS metrics.</li>
+        </ul>
+      </div>
+
+      <div class="cv-item">
+        <div class="cv-item-head">
+          <div><span class="cv-item-title">Skin Cancer Detection API</span> — <span class="cv-item-sub">Graduation Project · Graded Excellent</span></div>
+          <span class="cv-period">2024</span>
+        </div>
+        <p class="cv-stack">ASP.NET Core · EF Core · ASP.NET Identity · JWT · RBAC · Python ML Integration</p>
+        <ul class="cv-list">
+          <li>Built JWT + RBAC authentication and RESTful endpoints bridging a .NET client with a Python ML inference service for image upload, preprocessing delegation, and result serialization.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <h2 data-i18n="cv.h.skills">Technical Skills</h2>
+      <dl class="cv-skills">
+        <div class="cv-skills-row"><dt>Languages</dt><dd>C#, SQL, C++</dd></div>
+        <div class="cv-skills-row"><dt>Backend &amp; APIs</dt><dd>ASP.NET Core Web API, RESTful APIs, Entity Framework Core, Dapper, LINQ, MediatR, FluentValidation, Hangfire, Serilog</dd></div>
+        <div class="cv-skills-row"><dt>Architecture</dt><dd>Clean Architecture, CQRS, Multi-Tenancy, Repository Pattern, SOLID Principles, Dependency Injection (DI / IoC)</dd></div>
+        <div class="cv-skills-row"><dt>Databases</dt><dd>SQL Server, PostgreSQL, SQLite — schema design, indexing, query optimization, stored procedures, migrations</dd></div>
+        <div class="cv-skills-row"><dt>Integrations</dt><dd>Moyasar payment gateway, Firebase Cloud Messaging (FCM), ESC/POS thermal printing</dd></div>
+        <div class="cv-skills-row"><dt>Security</dt><dd>JWT with refresh-token rotation, ASP.NET Identity, RBAC, permission-based access control, audit logging, rate limiting</dd></div>
+        <div class="cv-skills-row"><dt>Testing &amp; CI/CD</dt><dd>xUnit, Moq, FluentAssertions, unit testing, integration testing, GitHub Actions, CI/CD quality gates</dd></div>
+        <div class="cv-skills-row"><dt>Tools</dt><dd>Git, GitHub, Visual Studio, JetBrains Rider, Postman, Swagger / OpenAPI, WinForms</dd></div>
+        <div class="cv-skills-row"><dt>CS Core</dt><dd>Data structures &amp; algorithms (2,000+ problems solved), OOP, design patterns, SDLC</dd></div>
+      </dl>
+    </section>
+
+    <section class="cv-section">
+      <h2 data-i18n="cv.h.edu">Education</h2>
+      <div class="cv-item">
+        <div class="cv-item-head">
+          <div>
+            <span class="cv-item-title">B.Sc. Computer Science</span> — <span class="cv-item-sub">Faculty of Computers &amp; AI, Beni-Suef University</span>
+          </div>
+          <span class="cv-period">2020 — 2024 · Beni-Suef, Egypt</span>
+        </div>
+        <ul class="cv-list">
+          <li>Graduation project: Skin Cancer Detection API — <strong>graded Excellent</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <h2 data-i18n="cv.h.lang">Languages &amp; Competitive Programming</h2>
+      <ul class="cv-list">
+        <li><strong>Languages:</strong> Arabic (Native) · English (Professional Working Proficiency)</li>
+        <li><strong>Problem Solving:</strong> 2,000+ algorithmic problems solved across Codeforces (<code>@Ammar_Hammad</code>) and LeetCode (<code>@Ammar_Hammad</code>).</li>
+      </ul>
+    </section>
+  </main>
+
+  <p class="cv-print-note mono" data-i18n="cv.note">Tip: use Print → Save as PDF in your browser to export this CV.</p>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</body>
+</html>
