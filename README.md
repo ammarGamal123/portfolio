@@ -14,7 +14,7 @@ build step, no framework. Dark theme by default with a light-mode toggle.
 ├── robots.txt                  Search engine crawler rules
 ├── sitemap.xml                 XML sitemap for SEO
 ├── work/
-│   ├── tracktoimprove.html     TrackToImprove case study
+│   ├── taraqqi.html            Taraqqi case study
 │   └── ammar-pos.html          AMMAR POS case study
 ├── assets/
 │   ├── css/style.css           Design system + all styles
@@ -84,14 +84,14 @@ Drag-and-drop the folder (Netlify) or import the repo with no build command.
 ## Updating content
 
 - **Hero, stats, work cards, experience, skills, contact:** `index.html`
-- **Case studies:** `work/tracktoimprove.html`, `work/ammar-pos.html`
+- **Case studies:** `work/taraqqi.html`, `work/ammar-pos.html`
 - **CV:** `cv.html` — edit the HTML, then use **Print → Save as PDF** to regenerate a PDF.
 
 Keep the numbers consistent if projects change:
 
 | Metric | Where |
 |---|---|
-| 107 endpoints · 93 use cases · 977 tests | TrackToImprove (ترقّي · Taraqqi) |
+| 107 endpoints · 93 use cases · 977 tests | Taraqqi (ترقّي) |
 | 293 passing tests · 0.45 ms dashboard · 0.0% print failures | AMMAR POS v0.3.5 (Live Production) |
 | 1,270 automated tests | 977 + 293, used in hero stats & CV |
 | 2,000+ problems solved | Competitive programming |
