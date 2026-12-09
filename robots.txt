@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ammar-hammad.dev/sitemap.xml
+Sitemap: https://ammar-hammad.pages.dev/sitemap.xml
