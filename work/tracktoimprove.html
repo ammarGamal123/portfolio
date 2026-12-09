@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TrackToImprove (ترقّي · Taraqqi) — Case Study | Ammar Hammad</title>
-  <meta name="description" content="Case study: TrackToImprove (ترقّي · Taraqqi), a production-grade EdTech SaaS backend — 107 live REST endpoints on Scalar OpenAPI, 93 CQRS use cases, 977 automated tests, and GitHub Actions CI/CD." />
+  <meta name="description" content="Case study: TrackToImprove (ترقّي · Taraqqi), a production-grade EdTech SaaS backend — 107 REST endpoints, 93 CQRS use cases, 977 automated tests, and GitHub Actions CI/CD." />
   <meta name="theme-color" content="#070b12" />
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -72,17 +72,16 @@
         <div class="case-chips">
           <span class="chip chip-gold" data-i18n="tti.chip.1">Flagship</span>
           <span class="chip" data-i18n="tti.chip.2">SaaS · EdTech</span>
-          <span class="chip chip-live" data-i18n-html="tti.chip.3"><span class="dot" aria-hidden="true"></span> Live API · Scalar Docs</span>
+          <span class="chip chip-live" data-i18n-html="tti.chip.3"><span class="dot" aria-hidden="true"></span> CI/CD Live · Pre-launch</span>
         </div>
         <h1 class="case-title">TrackToImprove <span lang="ar">· ترقّي</span></h1>
         <p class="case-sub" data-i18n-html="tti.case.sub">
           <strong>Taraqqi (ترقّي)</strong> — a bilingual tutoring management SaaS platform for Egyptian
           private tutoring centers, and the most complete backend I've built: designed, implemented, tested,
-          and deployed solo with live interactive Scalar OpenAPI v1 documentation.
+          and deployed solo with OpenAPI v1 contracts and automated CI/CD.
         </p>
         <div class="feature-actions" style="margin-top: 1.25rem;">
-          <a class="btn btn-gold btn-sm" href="https://track2improve-v1.runasp.net/scalar/v1" target="_blank" rel="noopener" data-i18n-html="tti.case.cta1">Explore Live Scalar API Docs (107 Endpoints) <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-outline btn-sm" href="tracktoimprove-preview.html" target="_blank" rel="noopener" data-i18n-html="tti.case.cta2">Open Full UI Preview <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-gold btn-sm" href="tracktoimprove-preview.html" target="_blank" rel="noopener" data-i18n-html="tti.case.cta2">Open Full UI Preview <span aria-hidden="true">↗</span></a>
         </div>
         <div class="case-meta">
           <div class="meta-item"><span class="meta-label" data-i18n="case.role">Role</span><span class="meta-value">Sole backend architect</span></div>
@@ -123,7 +122,7 @@
           localisation, tests, and deployment.
         </p>
         <ul class="case-list">
-          <li><strong>107 live REST endpoints</strong> across 92 versioned routes under <code>/api/v1</code>, publicly inspectable via <a href="https://track2improve-v1.runasp.net/scalar/v1" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline;text-underline-offset:3px;">Scalar OpenAPI v1 ↗</a>.</li>
+          <li><strong>107 REST endpoints</strong> across 92 versioned routes under <code>/api/v1</code>, documented with OpenAPI v1.</li>
           <li><strong>Standardized API contract</strong> — uniform response envelope <code>{ data, meta: { timestamp, requestId } }</code> and <strong>RFC 9457 ProblemDetails</strong> error responses.</li>
           <li><strong>93 CQRS use cases</strong> (44 commands, 49 queries) with MediatR and FluentValidation as a pipeline behaviour.</li>
           <li><strong>Multi-role JWT auth</strong> with access/refresh token rotation, FCM push-token lifecycle, and per-role rate limiting.</li>
@@ -141,7 +140,7 @@
         <div class="arch">
           <div class="arch-row">
             <span class="arch-label">API</span>
-            <div class="arch-info"><strong>107 live endpoints · 4 middleware · RFC 9457 ProblemDetails</strong><span>JWT bearer auth, per-role rate limiting, unified response envelope, live Scalar/OpenAPI v1</span></div>
+            <div class="arch-info"><strong>107 endpoints · 4 middleware · RFC 9457 ProblemDetails</strong><span>JWT bearer auth, per-role rate limiting, unified response envelope, OpenAPI v1</span></div>
           </div>
           <div class="arch-row">
             <span class="arch-label">Application</span>
@@ -240,8 +239,8 @@
 
         <div class="arch" style="margin-top: 1.4rem;">
           <div class="arch-row">
-            <span class="arch-label">Live Docs</span>
-            <div class="arch-info"><strong>Scalar OpenAPI v1 · 107 endpoints live</strong><span><a href="https://track2improve-v1.runasp.net/scalar/v1" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline;text-underline-offset:3px;">track2improve-v1.runasp.net/scalar/v1 ↗</a> · RFC 9457 ProblemDetails + <code>{ data, meta }</code> envelope</span></div>
+            <span class="arch-label">Contracts</span>
+            <div class="arch-info"><strong>OpenAPI v1 · 107 endpoints</strong><span>RFC 9457 ProblemDetails + unified <code>{ data, meta }</code> response envelope</span></div>
           </div>
           <div class="arch-row">
             <span class="arch-label">CI/CD</span>
@@ -258,8 +257,8 @@
         </div>
 
         <div class="callout">
-          <p>The backend source code is private, but the live production API surface (107 endpoints &amp; schemas) is publicly inspectable on Scalar, and I'm happy to walk through the architecture and data model in an interview.</p>
-          <a class="btn btn-gold btn-sm" href="https://track2improve-v1.runasp.net/scalar/v1" target="_blank" rel="noopener">Open Live Scalar Docs <span aria-hidden="true">↗</span></a>
+          <p>The backend source code and production API documentation are kept private for security. I'm happy to walk through the architecture, OpenAPI contracts, and data model live in a technical interview.</p>
+          <a class="btn btn-gold btn-sm" href="mailto:contact.dev.ammar@gmail.com?subject=TrackToImprove%20architecture%20walkthrough">Ask me about it <span class="btn-arrow" aria-hidden="true">→</span></a>
         </div>
       </section>
 

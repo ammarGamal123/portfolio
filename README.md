@@ -91,7 +91,7 @@ Keep the numbers consistent if projects change:
 
 | Metric | Where |
 |---|---|
-| 107 live endpoints · 93 use cases · 977 tests | TrackToImprove (ترقّي · Taraqqi) — live Scalar OpenAPI docs |
+| 107 endpoints · 93 use cases · 977 tests | TrackToImprove (ترقّي · Taraqqi) |
 | 293 passing tests · 0.45 ms dashboard · 0.0% print failures | AMMAR POS v0.3.5 (Live Production) |
 | 1,270 automated tests | 977 + 293, used in hero stats & CV |
 | 2,000+ problems solved | Competitive programming |
