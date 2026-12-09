@@ -1311,9 +1311,13 @@ section[id] {
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background: #FAF9FE;
+  direction: ltr;
 }
 
 .preview-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 200%;
   height: 200%;
   border: 0;
@@ -1327,9 +1331,13 @@ section[id] {
 }
 
 .preview-iframe-lg {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 133.333%;
   height: 133.333%;
   transform: scale(0.75);
+  transform-origin: top left;
   pointer-events: auto;
 }
 
