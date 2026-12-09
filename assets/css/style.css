@@ -64,6 +64,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -2780,7 +2781,93 @@ html[dir="rtl"] .mini-link {
 }
 
 html[dir="rtl"] .hero-title {
-  line-height: 1.2;
+  line-height: 1.32;
+  font-weight: 700;
+  font-size: clamp(2.3rem, 5vw, 3.9rem);
+}
+
+/* Arabic must never be letter-spaced or set in a Latin mono face (it breaks cursive joining). */
+html[dir="rtl"] *,
+html[dir="rtl"] *::before,
+html[dir="rtl"] *::after {
+  letter-spacing: 0 !important;
+}
+
+html[dir="rtl"] [data-i18n],
+html[dir="rtl"] [data-i18n-html] {
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  text-transform: none;
+}
+
+html[dir="rtl"] .section-kicker,
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .chip,
+html[dir="rtl"] .service-kicker,
+html[dir="rtl"] .timeline-meta,
+html[dir="rtl"] .fact-label,
+html[dir="rtl"] .pc-label,
+html[dir="rtl"] .principles-title,
+html[dir="rtl"] .metric span,
+html[dir="rtl"] .metric-row span,
+html[dir="rtl"] .preview-pill,
+html[dir="rtl"] .inquiry-chip {
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+html[dir="rtl"] .section-kicker {
+  font-weight: 600;
+}
+
+html[dir="rtl"] p,
+html[dir="rtl"] li,
+html[dir="rtl"] .hero-lead,
+html[dir="rtl"] .feature-desc,
+html[dir="rtl"] .section-sub {
+  line-height: 1.95;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3 {
+  line-height: 1.4;
+}
+
+html[dir="rtl"] bdi {
+  unicode-bidi: isolate;
+}
+
+/* Numeric / technical values stay LTR inside RTL layout */
+html[dir="rtl"] .metric strong,
+html[dir="rtl"] .metric-row strong,
+html[dir="rtl"] .strip-stat strong,
+html[dir="rtl"] .problem-number,
+html[dir="rtl"] .tags,
+html[dir="rtl"] .mini-tags,
+html[dir="rtl"] .skill,
+html[dir="rtl"] .preview-url,
+html[dir="rtl"] .hero-links a,
+html[dir="rtl"] .meta-value,
+html[dir="rtl"] .tech-strip li {
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+
+html[dir="rtl"] .metric strong,
+html[dir="rtl"] .metric-row strong {
+  display: block;
+  text-align: right;
+}
+
+html[dir="rtl"] .tags,
+html[dir="rtl"] .mini-tags {
+  text-align: right;
+}
+
+/* Untranslated deep technical sections in case studies stay readable LTR */
+html[dir="rtl"] .case-section:not([data-ar-ready]) {
+  direction: ltr;
+  text-align: left;
 }
 
 html[dir="rtl"] .metric {
@@ -3055,6 +3142,8 @@ html[dir="rtl"] .to-top {
 
   .hero-actions .btn {
     width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 
   .receipt-kot {
