@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Taraqqi (ترقّي) — Case Study | Ammar Hammad</title>
-  <meta name="description" content="Case study: Taraqqi (ترقّي), a production-grade EdTech SaaS backend — 107 REST endpoints, 93 CQRS use cases, 977 automated tests, and GitHub Actions CI/CD." />
+  <meta name="description" content="Case study: Taraqqi (ترقّي), a production-grade EdTech SaaS backend — 134 production REST endpoints across 10 controllers, 120 CQRS handlers, 1,162 automated tests, zero-N+1 queries, and GitHub Actions CI/CD." />
   <meta name="theme-color" content="#070b12" />
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -86,8 +86,8 @@
         <div class="case-meta">
           <div class="meta-item"><span class="meta-label" data-i18n="case.role">Role</span><span class="meta-value">Sole backend architect</span></div>
           <div class="meta-item"><span class="meta-label" data-i18n="case.stack">Stack</span><span class="meta-value">.NET 9 · ASP.NET Core · EF Core · SQL Server</span></div>
-          <div class="meta-item"><span class="meta-label" data-i18n="case.liveapi">Live API</span><span class="meta-value">107 endpoints · 92 routes · 7 domains</span></div>
-          <div class="meta-item"><span class="meta-label" data-i18n="case.quality">Quality</span><span class="meta-value">977 tests · GitHub Actions CI/CD</span></div>
+          <div class="meta-item"><span class="meta-label" data-i18n="case.liveapi">API Surface</span><span class="meta-value">134 prod endpoints (+2 dev) · 10 controllers</span></div>
+          <div class="meta-item"><span class="meta-label" data-i18n="case.quality">Quality</span><span class="meta-value">1,162 tests (930 Fact + 232 InlineData) · CI/CD</span></div>
         </div>
       </header>
 
@@ -122,11 +122,11 @@
           localisation, tests, and deployment.
         </p>
         <ul class="case-list">
-          <li><strong>107 REST endpoints</strong> across 92 versioned routes under <code>/api/v1</code>, documented with OpenAPI v1.</li>
+          <li><strong>134 production REST endpoints</strong> (+2 <code>[DevelopmentOnly]</code> dev endpoints = 136 total) across 10 controllers under <code>/api/v1</code>, documented with OpenAPI v1.</li>
           <li><strong>Standardized API contract</strong> — uniform response envelope <code>{ data, meta: { timestamp, requestId } }</code> and <strong>RFC 9457 ProblemDetails</strong> error responses.</li>
-          <li><strong>93 CQRS use cases</strong> (44 commands, 49 queries) with MediatR and FluentValidation as a pipeline behaviour.</li>
-          <li><strong>Multi-role JWT auth</strong> with access/refresh token rotation, FCM push-token lifecycle, and per-role rate limiting.</li>
-          <li><strong>Bilingual by design</strong> — English and Arabic across the API and notifications.</li>
+          <li><strong>120 CQRS MediatR handlers</strong> with FluentValidation enforced as a pipeline behaviour.</li>
+          <li><strong>Performance &amp; analytics</strong> — system-wide zero-N+1 query remediation, SQL covering indexes verified against 10k-row seeded datasets, student BI dashboard, revenue charts, parent disputes, and a standalone bilingual seeder CLI.</li>
+          <li><strong>Multi-role JWT auth &amp; full EN/AR localization</strong> — access/refresh token rotation, FCM push-token lifecycle, per-role rate limiting, and localized responses &amp; validators.</li>
         </ul>
       </section>
 
@@ -140,19 +140,19 @@
         <div class="arch">
           <div class="arch-row">
             <span class="arch-label">API</span>
-            <div class="arch-info"><strong>107 endpoints · 4 middleware · RFC 9457 ProblemDetails</strong><span>JWT bearer auth, per-role rate limiting, unified response envelope, OpenAPI v1</span></div>
+            <div class="arch-info"><strong>10 controllers · 134 prod endpoints · RFC 9457 ProblemDetails</strong><span>JWT bearer auth, per-role rate limiting, unified response envelope, OpenAPI v1</span></div>
           </div>
           <div class="arch-row">
             <span class="arch-label">Application</span>
-            <div class="arch-info"><strong>93 CQRS use cases — 44 commands / 49 queries</strong><span>MediatR handlers, DTOs, FluentValidation pipeline behaviour</span></div>
+            <div class="arch-info"><strong>120 CQRS MediatR handlers</strong><span>Command/query separation, DTOs, localized FluentValidation pipeline behaviour</span></div>
           </div>
           <div class="arch-row">
             <span class="arch-label">Infrastructure</span>
-            <div class="arch-info"><strong>EF Core 9 (TPT) · repositories · Hangfire jobs</strong><span>SQL Server, JWT issuance, email, FCM push, file storage, EPPlus exports, IMemoryCache</span></div>
+            <div class="arch-info"><strong>EF Core 9 (TPT) · covering indexes · Hangfire jobs</strong><span>SQL Server, zero-N+1 query projections, JWT, email, FCM push, EPPlus exports, IMemoryCache, bilingual seeder CLI</span></div>
           </div>
           <div class="arch-row">
             <span class="arch-label">Domain</span>
-            <div class="arch-info"><strong>18 entities · 13 enums · domain exceptions</strong><span>Zero dependencies — the rules don't know the database exists</span></div>
+            <div class="arch-info"><strong>19 entities · 13 enums · domain exceptions</strong><span>Zero dependencies — business rules stay isolated from infrastructure</span></div>
           </div>
         </div>
         <p class="arch-note mono">cross-cutting: Serilog structured logging (Seq in dev) · custom cache wrapper · CI/CD to MonsterASP</p>
@@ -190,7 +190,7 @@
           <div class="decision">
             <span class="decision-num mono">06</span>
             <h3>Tests as a quality gate</h3>
-            <p>977 tests (968 default + 9 opt-in SQL Server integration tests) with xUnit, Moq, and FluentAssertions. The CI pipeline builds, tests, and deploys — zero failures tolerated.</p>
+            <p>1,162 automated test cases (930 <code>[Fact]</code> + 232 <code>[InlineData]</code>) with xUnit, Moq, and FluentAssertions — including opt-in SQL Server integration tests. The CI pipeline builds, tests, and deploys with zero failures tolerated.</p>
           </div>
         </div>
       </section>
@@ -203,44 +203,47 @@
           with edge cases; the SQL Server suite runs opt-in against a real database in CI.
         </p>
         <ul class="case-list">
-          <li><strong>977 passing tests</strong> — 968 default unit/integration tests, plus 9 SQL Server-specific tests.</li>
-          <li><strong>GitHub Actions</strong> builds, runs the suite, and deploys to a live production environment on MonsterASP.</li>
+          <li><strong>1,162 passing test cases</strong> — 930 <code>[Fact]</code> + 232 <code>[InlineData]</code> across handler, validation, localization, and opt-in SQL Server integration suites.</li>
+          <li><strong>Zero-N+1 &amp; 10k-row SQL covering indexes</strong> — batched projections and targeted covering indexes verified against 10k-row seeded datasets.</li>
+          <li><strong>GitHub Actions</strong> builds, runs the suite, and deploys to MonsterASP.</li>
           <li><strong>Serilog</strong> structured logging, with Seq locally — production issues are diagnosable, not guessed.</li>
-          <li><strong>EF Core migrations</strong> keep schema changes reviewable and repeatable.</li>
+          <li><strong>EF Core migrations</strong> + standalone bilingual seeder CLI keep schema and test data repeatable.</li>
         </ul>
 
         <div class="bench-wrap">
           <table class="bench-table">
             <thead>
               <tr>
-                <th>Live OpenAPI Domain Tag</th>
+                <th>Controller (<code>/api/v1</code>)</th>
                 <th>Endpoints</th>
                 <th>Primary Responsibilities</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>Teachers</strong></td><td class="mono">52</td><td>Groups, sessions, attendance, assessments, exports, analytics &amp; dashboards</td></tr>
-              <tr><td><strong>Students</strong></td><td class="mono">17</td><td>Schedules, grades, progress trends, leaderboards &amp; badges</td></tr>
-              <tr><td><strong>Parents</strong></td><td class="mono">12</td><td>Linked-child monitoring, attendance alerts, monthly reports &amp; teacher notes</td></tr>
-              <tr><td><strong>Authentication</strong></td><td class="mono">10</td><td>Multi-role JWT login, refresh-token rotation, revocation &amp; FCM token lifecycle</td></tr>
-              <tr><td><strong>Administration</strong></td><td class="mono">7</td><td>User &amp; role governance, system controls &amp; operational oversight</td></tr>
-              <tr><td><strong>Subjects</strong></td><td class="mono">5</td><td>Curriculum catalog &amp; subject metadata management</td></tr>
-              <tr><td><strong>Payments</strong></td><td class="mono">4</td><td>Tuition payment status tracking &amp; teacher receipt confirmation</td></tr>
+              <tr><td><strong>TeacherController</strong></td><td class="mono">65</td><td>Groups, schedules, sessions, attendance, assessments, exports, revenue charts &amp; dashboards</td></tr>
+              <tr><td><strong>StudentController</strong></td><td class="mono">20</td><td>Student BI dashboard, upcoming board, grades, progress trends, leaderboards &amp; badges</td></tr>
+              <tr><td><strong>ParentController</strong></td><td class="mono">15</td><td>Linked-child monitoring, attendance alerts, parent disputes, monthly reports &amp; teacher notes</td></tr>
+              <tr><td><strong>AuthController</strong></td><td class="mono">11</td><td>Multi-role JWT login, refresh-token rotation, revocation &amp; FCM token lifecycle</td></tr>
+              <tr><td><strong>AdminController</strong></td><td class="mono">9</td><td>User &amp; role governance, Hangfire/system management &amp; operational oversight</td></tr>
+              <tr><td><strong>PaymentController</strong></td><td class="mono">7</td><td>Tuition payment status tracking, teacher receipt confirmation &amp; revenue reporting</td></tr>
+              <tr><td><strong>SubjectController</strong></td><td class="mono">5</td><td>Curriculum catalog &amp; subject metadata management</td></tr>
+              <tr><td><strong>Localization &amp; PublicSnapshot</strong></td><td class="mono">2</td><td>Bilingual EN/AR localization metadata &amp; public snapshot endpoint</td></tr>
+              <tr><td><strong>DevController</strong> <em>(Dev only)</em></td><td class="mono">2</td><td><code>[DevelopmentOnly]</code> quick-login &amp; seeding (404 outside Development)</td></tr>
             </tbody>
           </table>
         </div>
 
         <div class="stat-strip">
-          <div class="strip-stat"><strong>107</strong><span>live endpoints</span></div>
-          <div class="strip-stat"><strong>93</strong><span>CQRS use cases</span></div>
-          <div class="strip-stat"><strong>977</strong><span>tests passing</span></div>
-          <div class="strip-stat"><strong>7</strong><span>API domains</span></div>
+          <div class="strip-stat"><strong>134</strong><span>prod endpoints</span></div>
+          <div class="strip-stat"><strong>120</strong><span>CQRS handlers</span></div>
+          <div class="strip-stat"><strong>1,162</strong><span>test cases</span></div>
+          <div class="strip-stat"><strong>10</strong><span>controllers</span></div>
         </div>
 
         <div class="arch" style="margin-top: 1.4rem;">
           <div class="arch-row">
             <span class="arch-label">Contracts</span>
-            <div class="arch-info"><strong>OpenAPI v1 · 107 endpoints</strong><span>RFC 9457 ProblemDetails + unified <code>{ data, meta }</code> response envelope</span></div>
+            <div class="arch-info"><strong>OpenAPI v1 · 134 prod endpoints (+2 dev)</strong><span>RFC 9457 ProblemDetails + unified <code>{ data, meta }</code> response envelope</span></div>
           </div>
           <div class="arch-row">
             <span class="arch-label">CI/CD</span>
@@ -248,11 +251,11 @@
           </div>
           <div class="arch-row">
             <span class="arch-label">Test Split</span>
-            <div class="arch-info"><strong>968 unit/handler + 9 SQL Server</strong><span>xUnit, Moq, FluentAssertions — zero failures tolerated</span></div>
+            <div class="arch-info"><strong>1,162 test cases (930 Fact + 232 InlineData)</strong><span>xUnit, Moq, FluentAssertions + opt-in SQL Server integration tests</span></div>
           </div>
           <div class="arch-row">
             <span class="arch-label">Surface</span>
-            <div class="arch-info"><strong>/api/v1 · 44 commands · 49 queries</strong><span>18 Domain entities, 13 enums, FluentValidation pipeline</span></div>
+            <div class="arch-info"><strong>120 CQRS handlers · 19 Domain entities</strong><span>Zero-N+1 remediation, 10k-row covering indexes, full EN/AR localization</span></div>
           </div>
         </div>
 

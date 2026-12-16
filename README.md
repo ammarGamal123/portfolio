@@ -91,9 +91,9 @@ Keep the numbers consistent if projects change:
 
 | Metric | Where |
 |---|---|
-| 107 endpoints · 93 use cases · 977 tests | Taraqqi (ترقّي) |
-| 293 passing tests · 0.45 ms dashboard · 0.0% print failures | AMMAR POS v0.3.5 (Live Production) |
-| 1,270 automated tests | 977 + 293, used in hero stats & CV |
+| 134 prod endpoints (+2 dev) · 120 CQRS handlers · 1,162 tests | Taraqqi (ترقّي) |
+| 326 test cases · 221 C# files · 0.45 ms dashboard · 0.0% print failures | AMMAR POS v1.0.0 (Live Daily Production) |
+| 1,488 automated test cases | 1,162 + 326, used in hero stats & CV |
 | 2,000+ problems solved | Competitive programming |
 
 ## Notes

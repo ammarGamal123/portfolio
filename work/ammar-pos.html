@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AMMAR POS (هيما كباب) v0.3.5 — Case Study | Ammar Hammad</title>
-  <meta name="description" content="Case study: AMMAR POS v0.3.5 running live in production — .NET 10, C# 13, SQLite WAL (0.45 ms dashboard), SHA-256 hash-chained audit trail, dual 80mm thermal printing, and 293 passing tests." />
+  <title>AMMAR POS (هيما كباب) v1.0.0 — Case Study | Ammar Hammad</title>
+  <meta name="description" content="Case study: AMMAR POS v1.0.0 running live in daily production — .NET 10, C# 13, SQLite WAL (0.45 ms dashboard), Transactional Outbox Telegram alerts, Windows DPAPI encryption, SHA-256 hash-chained audit trail, dual 80mm thermal printing, and 326 passing tests." />
   <meta name="theme-color" content="#070b12" />
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -70,25 +70,25 @@
       <header class="case-hero">
         <a class="backlink" href="../index.html#work" data-i18n-html="case.back"><span aria-hidden="true">←</span> All work</a>
         <div class="case-chips">
-          <span class="chip chip-gold" data-i18n="pos.chip.1">Live in Production · v0.3.5</span>
+          <span class="chip chip-gold" data-i18n="pos.chip.1">Live in Production · v1.0.0</span>
           <span class="chip" data-i18n="pos.chip.2">Desktop · Restaurant ERP</span>
-          <span class="chip chip-live" data-i18n-html="pos.chip.3"><span class="dot" aria-hidden="true"></span> Running at Hima Kabab</span>
+          <span class="chip chip-live" data-i18n-html="pos.chip.3"><span class="dot" aria-hidden="true"></span> Running daily at Hima Kabab</span>
         </div>
         <h1 class="case-title">AMMAR POS <span lang="ar">· هيما كباب</span></h1>
         <p class="case-sub" data-i18n-html="pos.case.sub">
-          A mission-critical desktop POS and restaurant ERP running live in production at <span lang="ar" dir="rtl" style="white-space:nowrap;">«هيما كباب»</span> (Hima Kabab) — offline-first SQLite WAL, SHA-256 hash-chained audit logs, dual 80mm thermal printing, and sub-millisecond performance.
+          A mission-critical desktop POS and restaurant ERP running live in daily production at <span lang="ar" dir="rtl" style="white-space:nowrap;">«هيما كباب»</span> (Hima Kabab) — offline-first SQLite WAL, Transactional Outbox Telegram alerts, Windows DPAPI secret encryption, SHA-256 hash-chained audit logs, dual 80mm thermal printing, and sub-millisecond performance.
         </p>
         <div class="case-meta">
           <div class="meta-item"><span class="meta-label" data-i18n="case.role">Role</span><span class="meta-value">Solo developer &amp; architect</span></div>
           <div class="meta-item"><span class="meta-label" data-i18n="case.stack">Stack</span><span class="meta-value">.NET 10 LTS · C# 13 · WinForms · SQLite WAL</span></div>
-          <div class="meta-item"><span class="meta-label" data-i18n="case.scope">Scope</span><span class="meta-value">196 C# files · POS · ERP · Audit · HR</span></div>
-          <div class="meta-item"><span class="meta-label" data-i18n="case.quality">Quality</span><span class="meta-value">293 passing tests (100%) · 0.0% print errors</span></div>
+          <div class="meta-item"><span class="meta-label" data-i18n="case.scope">Scope</span><span class="meta-value">221 C# files · POS · ERP · Audit · Outbox · HR</span></div>
+          <div class="meta-item"><span class="meta-label" data-i18n="case.quality">Quality</span><span class="meta-value">326 tests (242 Fact + 84 InlineData) · 0.0% print errors</span></div>
         </div>
       </header>
 
       <section class="case-section" data-gallery>
         <h2 class="case-h2" data-i18n="pos.case.screens">Live production screens — all 13 ERP modules</h2>
-        <p class="case-p" data-i18n="pos.case.screens.p">Every screen below is captured directly from the live «<span lang="ar">هيما كباب</span>» production build (v0.3.5). Click any tab, use the arrows, or click the image to open full-screen zoom (← / → / Esc).</p>
+        <p class="case-p" data-i18n="pos.case.screens.p">Every screen below is captured directly from live production at «<span lang="ar">هيما كباب</span>». Click any tab, use the arrows, or click the image to open full-screen zoom (← / → / Esc).</p>
         <div class="gallery-tabs" role="tablist" aria-label="AMMAR POS production screens">
           <button class="gallery-tab is-active" type="button" role="tab" aria-selected="true"
             data-shot-src="../assets/img/pos/01-dashboard.jpg"
@@ -194,15 +194,15 @@
           </div>
           <div class="arch-row">
             <span class="arch-label">Infrastructure</span>
-            <div class="arch-info"><strong>SQLite / Dapper persistence · printing · backup engine</strong><span>Spooler and ESC/POS transports isolated behind interfaces</span></div>
+            <div class="arch-info"><strong>SQLite / Dapper · printing · backup · Telegram outbox · DPAPI</strong><span>Spooler/ESC-POS transports, <code>TelegramOutboxWriter</code>, and <code>DpapiSecretProtector</code> isolated behind interfaces</span></div>
           </div>
           <div class="arch-row">
             <span class="arch-label">Presentation</span>
-            <div class="arch-info"><strong>WinForms views · owner-drawn controls · high-DPI theme</strong><span>Arabic RTL layout, dark palette (#0B111E), touch-sized targets</span></div>
+            <div class="arch-info"><strong>WinForms views · owner-drawn controls · background workers</strong><span>Arabic RTL layout, dark palette (#0B111E), touch-sized targets, <code>TelegramBackgroundWorker</code></span></div>
           </div>
           <div class="arch-row">
             <span class="arch-label">Tests</span>
-            <div class="arch-info"><strong>293 passing tests (41 suites · 100%)</strong><span>Domain rules, CQRS handlers, double-pay guards, SHA-256 audit chain, backup recovery, printing</span></div>
+            <div class="arch-info"><strong>326 passing test cases (242 Fact + 84 InlineData)</strong><span>Domain rules, CQRS handlers, double-pay guards, SHA-256 audit chain, Telegram outbox, DPAPI, backup recovery, printing</span></div>
           </div>
         </div>
         <p class="arch-note mono">plus a standalone benchmark runner · hardware latency CSVs · master plan, UI/UX spec, defect register, printer audit</p>
@@ -244,6 +244,16 @@
             <span class="decision-num mono">06</span>
             <h3>Hardware-aware printing</h3>
             <p>Three transports — Windows spooler (GDI+), raw ESC/POS bytes, and direct network TCP — behind one printing abstraction, benchmarked on real hardware.</p>
+          </div>
+          <div class="decision">
+            <span class="decision-num mono">07</span>
+            <h3>Transactional Outbox for Telegram alerts</h3>
+            <p><code>TelegramOutboxWriter</code> persists shift summaries, Z-reports, backup confirmations, and critical audit events inside the same SQLite transaction; <code>TelegramBackgroundWorker</code> delivers them reliably when internet returns.</p>
+          </div>
+          <div class="decision">
+            <span class="decision-num mono">08</span>
+            <h3>Windows DPAPI secret encryption at rest</h3>
+            <p><code>DpapiSecretProtector</code> encrypts Telegram bot tokens and sensitive configuration using OS-level Windows Data Protection API, paired with <code>SettingsTabPasswordGuard</code> to lock owner settings.</p>
           </div>
         </div>
       </section>
@@ -379,8 +389,8 @@
         </div>
 
         <div class="stat-strip">
-          <div class="strip-stat"><strong>293</strong><span>passing tests</span></div>
-          <div class="strip-stat"><strong>196</strong><span>C# source files</span></div>
+          <div class="strip-stat"><strong>326</strong><span>test cases</span></div>
+          <div class="strip-stat"><strong>221</strong><span>C# source files</span></div>
           <div class="strip-stat"><strong>0.45 ms</strong><span>dashboard load</span></div>
           <div class="strip-stat"><strong>0.0%</strong><span>print failures</span></div>
         </div>

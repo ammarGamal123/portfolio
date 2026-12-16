@@ -18,11 +18,17 @@
         var t = localStorage.getItem("theme");
         if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", t);
+        var l = localStorage.getItem("lang");
+        if (l === "ar") {
+          document.documentElement.setAttribute("lang", "ar");
+          document.documentElement.setAttribute("dir", "rtl");
+          document.documentElement.setAttribute("data-lang", "ar");
+        }
       } catch (e) { }
     })();
   </script>
 </head>
-<body class="cv-page">
+<body class="cv-page" data-page-title-key="title.cv">
   <a class="skip-link" href="#cv">Skip to CV</a>
 
   <div class="cv-toolbar">
@@ -43,7 +49,7 @@
         <p class="cv-contact">
           <a href="tel:+201153751600">+20 115 375 1600</a>
           <a href="mailto:contact.dev.ammar@gmail.com">contact.dev.ammar@gmail.com</a>
-          <a href="https://ammar-hammad.dev/" target="_blank" rel="noopener">ammar-hammad.dev</a>
+          <a href="https://ammar-hammad.pages.dev/" target="_blank" rel="noopener">ammar-hammad.pages.dev</a>
           <a href="https://www.linkedin.com/in/ammar-hammad/" target="_blank" rel="noopener">linkedin.com/in/ammar-hammad</a>
           <a href="https://github.com/ammarGamal123" target="_blank" rel="noopener">github.com/ammarGamal123</a>
           <span>6th of October, Egypt</span>
@@ -58,12 +64,12 @@
         .NET Backend Engineer with <strong>1+ year of production experience</strong> designing and shipping
         scalable <strong>RESTful APIs</strong>, multi-tenant SaaS platforms, and payment gateway integrations
         using <strong>C#, ASP.NET Core, Entity Framework Core, Dapper, PostgreSQL, and SQL Server</strong>.
-        Currently at Araib, integrating the Moyasar payment gateway and delivering subscription and accounting
-        modules on a multi-branch POS platform. Independently architected and shipped two flagship production
-        systems totaling <strong>1,270 automated tests</strong> — including a 107-endpoint SaaS backend
-        (Taraqqi · ترقّي) with OpenAPI v1 contracts and full CI/CD, plus a live restaurant POS ERP (AMMAR POS v0.3.5) with
-        sub-millisecond SQLite WAL queries and a SHA-256 hash-chained forensic audit trail. Strong Computer
-        Science foundation with <strong>2,000+ algorithmic problems solved</strong>.
+        Currently at Araib, integrating the Moyasar payment gateway, building a Windows Service print-agent
+        bridge, and delivering subscription and accounting modules on a multi-branch POS platform. Independently
+        architected and shipped two flagship systems totaling <strong>1,488 automated test cases</strong> —
+        a 134-endpoint EdTech SaaS backend (Taraqqi · ترقّي) with full CI/CD and a live restaurant POS ERP
+        (AMMAR POS v1.0.0) with sub-millisecond SQLite WAL queries, Transactional Outbox Telegram alerts, and
+        a SHA-256 hash-chained audit trail. <strong>2,000+ algorithmic problems solved</strong>.
       </p>
     </section>
 
@@ -79,9 +85,8 @@
         </div>
         <ul class="cv-list">
           <li>Engineering backend features for a production <strong>multi-tenant, multi-branch POS platform</strong> built with ASP.NET Core and Clean Architecture across Sales, Inventory, Accounting, Promotions, and Loyalty modules.</li>
-          <li>Integrated the <strong>Moyasar payment gateway</strong> end-to-end — service-layer adapters, API contracts, webhook/callback verification, and complete payment-flow validation for production rollout.</li>
-          <li>Developing and shipping <strong>Subscription, Subscription Plan, and Payment</strong> modules; diagnosing and resolving production issues to maintain high availability and data integrity.</li>
-          <li>Working with <strong>PostgreSQL, Dapper, and EF Core</strong> on retail workflows including sales invoices, purchase cycles, and automated accounting journal entries.</li>
+          <li>Integrated the <strong>Moyasar payment gateway</strong> end-to-end (service-layer adapters, API contracts, webhook/callback verification) and built a <strong>Windows Service thermal print-agent bridge</strong> for local receipt/kitchen printing.</li>
+          <li>Developing and shipping <strong>Subscription, Subscription Plan, and Payment</strong> modules; diagnosing production issues and optimizing queries across <strong>PostgreSQL, Dapper, and EF Core</strong> workflows.</li>
         </ul>
       </div>
 
@@ -93,8 +98,8 @@
           <span class="cv-period">Sep 2025 — May 2026 · 6th of October, Egypt · On-site</span>
         </div>
         <ul class="cv-list">
-          <li>Designed and implemented the complete <strong>backend architecture for WinForms desktop applications</strong> in C#/.NET — secure APIs, service layers, and maintainable business logic across the SDLC.</li>
-          <li>Architected and optimized <strong>SQL Server database schemas, indexes, and queries</strong> to ensure reliable, low-latency data flow for business-critical operations.</li>
+          <li>Built <strong>C#/.NET desktop HMI and kiosk backends</strong> (WinForms &amp; WPF) including <strong>Siemens S7 PLC communication utilities</strong> and unit-tested hardware mock harnesses.</li>
+          <li>Architected and optimized <strong>SQL Server database schemas, covering indexes, and queries</strong> to ensure reliable, low-latency data flow for business-critical industrial and desktop operations.</li>
         </ul>
       </div>
     </section>
@@ -109,23 +114,33 @@
         </div>
         <p class="cv-stack">.NET 9 · ASP.NET Core Web API · OpenAPI · CQRS / MediatR · EF Core · SQL Server · Hangfire · xUnit · GitHub Actions</p>
         <ul class="cv-list">
-          <li><strong>Sole backend architect</strong> of a production-grade EdTech SaaS platform; proprietary codebase with architecture and interactive UI preview available at <code>ammar-hammad.pages.dev</code>.</li>
-          <li>Engineered <strong>107 live RESTful endpoints</strong> across 7 API domains with <strong>93 CQRS use cases</strong> (44 commands, 49 queries), unified <code>{ data, meta }</code> response envelopes, and <strong>RFC 9457 ProblemDetails</strong> error contracts via Clean Architecture, MediatR, and FluentValidation.</li>
-          <li>Implemented multi-role JWT authentication with access/refresh token rotation, FCM push-token lifecycle, Hangfire background jobs, IMemoryCache, per-role rate limiting, and full <strong>EN/AR localization</strong>.</li>
-          <li>Delivered <strong>977 automated tests</strong> (968 unit/integration + 9 SQL Server) using xUnit, Moq, and FluentAssertions; automated build, test, and deployment via GitHub Actions CI/CD to MonsterASP.</li>
+          <li><strong>Sole backend architect</strong> of a bilingual EdTech SaaS platform; engineered <strong>134 production RESTful endpoints</strong> (+2 dev) across 10 controllers with <strong>120 CQRS MediatR handlers</strong>, unified <code>{ data, meta }</code> envelopes, and <strong>RFC 9457 ProblemDetails</strong>.</li>
+          <li>Delivered system-wide <strong>zero-N+1 query remediation</strong>, 10k-row SQL covering indexes, student BI &amp; revenue analytics, parent disputes, multi-role JWT with refresh-token rotation, Hangfire jobs, full <strong>EN/AR localization</strong>, and a standalone bilingual seeder CLI.</li>
+          <li>Verified with <strong>1,162 automated test cases</strong> (930 Fact + 232 InlineData, including opt-in SQL Server tests) using xUnit, Moq, and FluentAssertions; automated build, test, and deployment via GitHub Actions CI/CD to MonsterASP.</li>
         </ul>
       </div>
 
       <div class="cv-item">
         <div class="cv-item-head">
-          <div><span class="cv-item-title">AMMAR POS (v0.3.5)</span> — <span class="cv-item-sub">Live Production Client System · Restaurant ERP</span></div>
+          <div><span class="cv-item-title">AMMAR POS (v1.0.0)</span> — <span class="cv-item-sub">Live Daily Production Client System · Restaurant ERP</span></div>
           <span class="cv-period">2025 — 2026 · Production</span>
         </div>
-        <p class="cv-stack">.NET 10 LTS · C# 13 · WinForms · SQLite WAL · Dapper · Clean Architecture · CQRS · SHA-256 Audit · ESC/POS</p>
+        <p class="cv-stack">.NET 10 LTS · C# 13 · WinForms · SQLite WAL · Dapper · Clean Architecture · CQRS · Transactional Outbox · DPAPI · ESC/POS</p>
         <ul class="cv-list">
-          <li>Solo architect and developer of an offline-first desktop POS and restaurant ERP running live in production at «<span lang="ar">هيما كباب</span>» (Hima Kabab) across 196 C# source files and 4 Clean Architecture layers.</li>
-          <li>Engineered sub-millisecond SQLite WAL persistence (<strong>0.45 ms warm dashboard load</strong>, <strong>0.02 ms warm indexed queries</strong>), 64-bit integer piastres financials, DB-level double-payment protection triggers, and an append-only <strong>SHA-256 hash-chained audit trail</strong> (<code>AUDIT_IMMUTABLE</code>).</li>
-          <li>Built Arabic RTL UI, fractional-weight ordering (⅛ / ¼ / ⅓ / ½ / 1 kg), 17-table floor plan, delivery/takeaway channels, blind Z-report reconciliation, recipe inventory deduction, and dual 80mm thermal printing (<strong>0.0% failure/timeout rate</strong> across 120 hardware benchmark runs) — verified by <strong>293 passing automated tests (100%)</strong>.</li>
+          <li>Solo architect and developer of an offline-first desktop POS and restaurant ERP running live daily at «<span lang="ar">هيما كباب</span>» (Hima Kabab) across 221 C# files and 4 Clean Architecture layers — verified by <strong>326 passing test cases</strong> (242 Fact + 84 InlineData).</li>
+          <li>Engineered sub-millisecond SQLite WAL persistence (<strong>0.45 ms warm dashboard</strong>, <strong>0.02 ms indexed reads</strong>), 64-bit integer piastres financials, DB-level double-payment triggers, <strong>SHA-256 hash-chained audit trail</strong> (<code>AUDIT_IMMUTABLE</code>), <strong>Transactional Outbox Telegram alerts</strong>, and <strong>Windows DPAPI</strong> secret encryption.</li>
+          <li>Built Arabic RTL UI, fractional-weight ordering (⅛–1 kg), 17-table floor plan, blind Z-report reconciliation, recipe inventory deduction, and dual 80mm thermal printing (<strong>0.0% failure/timeout rate</strong> across 120 benchmark runs).</li>
+        </ul>
+      </div>
+
+      <div class="cv-item">
+        <div class="cv-item-head">
+          <div><span class="cv-item-title">Accounts System</span> — <span class="cv-item-sub">Foundation MVP · Financial Ledger</span></div>
+          <span class="cv-period">2026</span>
+        </div>
+        <p class="cv-stack">.NET 10 LTS · C# · WinForms · SQLite · Clean Architecture</p>
+        <ul class="cv-list">
+          <li>Built a 4-layer Clean Architecture financial data-entry MVP supporting dual-currency (<code>EGP</code>/<code>USD</code>) daily recording, Accountant/Manager audit separation, and zero-default-credential first-run manager provisioning.</li>
         </ul>
       </div>
 
@@ -139,17 +154,6 @@
           <li>Designed a 4-layer Clean Architecture integrating YOLO ONNX models for webcam, image, and batch inference with a preprocessing, tensor, and NMS pipeline plus live FPS metrics.</li>
         </ul>
       </div>
-
-      <div class="cv-item">
-        <div class="cv-item-head">
-          <div><span class="cv-item-title">Skin Cancer Detection API</span> — <span class="cv-item-sub">Graduation Project · Graded Excellent</span></div>
-          <span class="cv-period">2024</span>
-        </div>
-        <p class="cv-stack">ASP.NET Core · EF Core · ASP.NET Identity · JWT · RBAC · Python ML Integration</p>
-        <ul class="cv-list">
-          <li>Built JWT + RBAC authentication and RESTful endpoints bridging a .NET client with a Python ML inference service for image upload, preprocessing delegation, and result serialization.</li>
-        </ul>
-      </div>
     </section>
 
     <section class="cv-section">
@@ -157,12 +161,12 @@
       <dl class="cv-skills">
         <div class="cv-skills-row"><dt>Languages</dt><dd>C#, SQL, C++</dd></div>
         <div class="cv-skills-row"><dt>Backend &amp; APIs</dt><dd>ASP.NET Core Web API, RESTful APIs, Entity Framework Core, Dapper, LINQ, MediatR, FluentValidation, Hangfire, Serilog</dd></div>
-        <div class="cv-skills-row"><dt>Architecture</dt><dd>Clean Architecture, CQRS, Multi-Tenancy, Repository Pattern, SOLID Principles, Dependency Injection (DI / IoC)</dd></div>
-        <div class="cv-skills-row"><dt>Databases</dt><dd>SQL Server, PostgreSQL, SQLite — schema design, indexing, query optimization, stored procedures, migrations</dd></div>
-        <div class="cv-skills-row"><dt>Integrations</dt><dd>Moyasar payment gateway, Firebase Cloud Messaging (FCM), ESC/POS thermal printing</dd></div>
-        <div class="cv-skills-row"><dt>Security</dt><dd>JWT with refresh-token rotation, ASP.NET Identity, RBAC, permission-based access control, audit logging, rate limiting</dd></div>
+        <div class="cv-skills-row"><dt>Architecture</dt><dd>Clean Architecture, CQRS, Transactional Outbox, Multi-Tenancy, Repository Pattern, SOLID Principles, DI / IoC</dd></div>
+        <div class="cv-skills-row"><dt>Databases</dt><dd>SQL Server, PostgreSQL, SQLite WAL — schema design, covering indexes, query optimization, stored procedures, migrations</dd></div>
+        <div class="cv-skills-row"><dt>Integrations</dt><dd>Moyasar payment gateway, Telegram Bot API, Firebase Cloud Messaging (FCM), ESC/POS thermal printing, Siemens S7 PLC</dd></div>
+        <div class="cv-skills-row"><dt>Security</dt><dd>JWT with refresh-token rotation, ASP.NET Identity, RBAC, Windows DPAPI encryption, SHA-256 audit logging, rate limiting</dd></div>
         <div class="cv-skills-row"><dt>Testing &amp; CI/CD</dt><dd>xUnit, Moq, FluentAssertions, unit testing, integration testing, GitHub Actions, CI/CD quality gates</dd></div>
-        <div class="cv-skills-row"><dt>Tools</dt><dd>Git, GitHub, Visual Studio, JetBrains Rider, Postman, Swagger / OpenAPI, WinForms</dd></div>
+        <div class="cv-skills-row"><dt>Tools &amp; Desktop</dt><dd>Git, GitHub, Visual Studio, JetBrains Rider, Postman, OpenAPI, WinForms, WPF, Windows Services</dd></div>
         <div class="cv-skills-row"><dt>CS Core</dt><dd>Data structures &amp; algorithms (2,000+ problems solved), OOP, design patterns, SDLC</dd></div>
       </dl>
     </section>

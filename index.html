@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ammar Hammad — .NET Backend Engineer (ASP.NET Core, Clean Architecture, CQRS)</title>
-  <meta name="description" content="Backend .NET Engineer specializing in ASP.NET Core Web API, Clean Architecture, CQRS, Multi-Tenant SaaS, Payment Gateways, SQL Server, and PostgreSQL. 107 live REST endpoints, 93 CQRS use cases, 1,270 automated tests." />
+  <meta name="description" content="Backend .NET Engineer specializing in ASP.NET Core Web API, Clean Architecture, CQRS, Multi-Tenant SaaS, Payment Gateways, SQL Server, and PostgreSQL. 134 production REST endpoints, 120 CQRS handlers, 1,488 automated tests." />
   <meta name="author" content="Ammar Hammad" />
   <meta name="google-site-verification" content="rqpj0XE1EstxJQglOrUQ3Qa47PJvwkO5SPODAnQH49o" />
   <meta name="theme-color" content="#070b12" />
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ammar-hammad.pages.dev/" />
   <meta property="og:title" content="Ammar Hammad — .NET Backend Engineer" />
-  <meta property="og:description" content="I build .NET backends that stay clean as they scale. Production multi-tenant POS platforms, payment integrations, and SaaS APIs — backed by 1,270 automated tests and CI/CD." />
+  <meta property="og:description" content="I build .NET backends that stay clean as they scale. Production multi-tenant POS platforms, payment integrations, and SaaS APIs — backed by 1,488 automated tests and CI/CD." />
   <meta property="og:image" content="https://ammar-hammad.pages.dev/assets/img/ammar.jpg" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -165,12 +165,12 @@
         <!-- METRICS -->
         <div class="metrics">
           <div class="metrics-grid">
-            <div class="metric"><strong>107</strong><span data-i18n="metric.1.label">Live API endpoints</span></div>
-            <div class="metric"><strong>1,270</strong><span data-i18n="metric.2.label">Automated tests</span></div>
+            <div class="metric"><strong>134</strong><span data-i18n="metric.1.label">Production API endpoints</span></div>
+            <div class="metric"><strong>1,488</strong><span data-i18n="metric.2.label">Automated tests</span></div>
             <div class="metric"><strong>0.45 ms</strong><span data-i18n="metric.3.label">SQLite POS query speed</span></div>
             <div class="metric"><strong>2,000+</strong><span data-i18n="metric.4.label">Problems solved</span></div>
           </div>
-          <p class="metric-note" data-i18n="metric.note">Verified across Taraqqi / ترقّي (107 OpenAPI v1 endpoints, 93 CQRS use cases, 977 tests) and AMMAR POS v0.3.5 in production (293 tests, 0.45 ms warm dashboard).</p>
+          <p class="metric-note" data-i18n="metric.note">Verified across Taraqqi / ترقّي (134 production endpoints, 120 CQRS handlers, 1,162 tests: 930 Fact + 232 InlineData) and AMMAR POS v1.0.0 in daily production (326 tests: 242 Fact + 84 InlineData, 0.45 ms warm dashboard).</p>
         </div>
       </div>
 
@@ -218,7 +218,7 @@
           <div class="proof-pill">
             <span class="proof-dot" aria-hidden="true"></span>
             <div>
-              <strong data-i18n="proof.3.title">1,270 Tests + Automated CI/CD</strong>
+              <strong data-i18n="proof.3.title">1,488 Tests + Automated CI/CD</strong>
               <span data-i18n="proof.3.desc">xUnit, Moq, FluentAssertions, hardware benchmarks &amp; GitHub Actions quality gates.</span>
             </div>
           </div>
@@ -234,13 +234,14 @@
             <h3 class="feature-title">Taraqqi <span class="feature-ar" lang="ar">· ترقّي</span></h3>
             <p class="feature-desc" data-i18n-html="tti.desc">
               <strong>Taraqqi (ترقّي)</strong> — a bilingual EdTech SaaS platform for Egyptian private tutoring
-              centers. I architected and built the entire .NET 9 backend solo — 107 live REST endpoints with
-              RFC 9457 ProblemDetails &amp; response envelopes, 93 CQRS use cases, and 977 automated tests deployed through GitHub Actions CI/CD.
+              centers. I architected and built the entire .NET 9 backend solo — 134 production REST endpoints
+              across 10 controllers with RFC 9457 ProblemDetails, 120 CQRS handlers, zero-N+1 query remediation,
+              10k-row SQL covering indexes, BI/revenue analytics, and 1,162 automated tests deployed via CI/CD.
             </p>
             <ul class="metric-row">
-              <li><strong>107</strong><span data-i18n="tti.m1">live endpoints</span></li>
-              <li><strong>93</strong><span data-i18n="tti.m2">use cases</span></li>
-              <li><strong>977</strong><span data-i18n="tti.m3">tests</span></li>
+              <li><strong>134</strong><span data-i18n="tti.m1">prod endpoints</span></li>
+              <li><strong>120</strong><span data-i18n="tti.m2">CQRS handlers</span></li>
+              <li><strong>1,162</strong><span data-i18n="tti.m3">tests</span></li>
             </ul>
             <p class="tags">.NET 9 · ASP.NET Core · OpenAPI · EF Core · MediatR · SQL Server · Hangfire · JWT</p>
             <div class="feature-actions">
@@ -265,22 +266,23 @@
         <article class="feature feature-reverse reveal">
           <div class="feature-body">
             <div class="chips">
-              <span class="chip chip-gold" data-i18n="pos.chip.1">Live in Production · v0.3.5</span>
+              <span class="chip chip-gold" data-i18n="pos.chip.1">Live in Production · v1.0.0</span>
               <span class="chip" data-i18n="pos.chip.2">Desktop · Restaurant ERP</span>
-              <span class="chip chip-live" data-i18n-html="pos.chip.3"><span class="dot" aria-hidden="true"></span> Running at Hima Kabab</span>
+              <span class="chip chip-live" data-i18n-html="pos.chip.3"><span class="dot" aria-hidden="true"></span> Running daily at Hima Kabab</span>
             </div>
             <h3 class="feature-title">AMMAR POS <span class="feature-ar" lang="ar">· هيما كباب</span></h3>
             <p class="feature-desc" data-i18n-html="pos.desc">
-              A mission-critical desktop POS &amp; restaurant ERP running live in production at <span lang="ar" dir="rtl">«هيما كباب»</span> (Hima Kabab).
+              A mission-critical desktop POS &amp; restaurant ERP running live in daily production at <span lang="ar" dir="rtl">«هيما كباب»</span> (Hima Kabab).
               Engineered in .NET 10 / C# 13 with Clean Architecture, CQRS, sub-millisecond SQLite WAL,
-              SHA-256 hash-chained immutable audit logs, DB-level double-payment guards, and dual 80mm thermal printing.
+              Transactional Outbox Telegram owner alerts, Windows DPAPI secret encryption, SHA-256 hash-chained
+              audit logs, DB-level double-payment guards, and dual 80mm thermal printing.
             </p>
             <ul class="metric-row">
-              <li><strong>293</strong><span data-i18n="pos.m1">passing tests</span></li>
+              <li><strong>326</strong><span data-i18n="pos.m1">passing tests</span></li>
               <li><strong>0.45 ms</strong><span data-i18n="pos.m2">dashboard load</span></li>
               <li><strong>0.0%</strong><span data-i18n="pos.m3">print failures</span></li>
             </ul>
-            <p class="tags">.NET 10 · C# 13 · WinForms · SQLite WAL · Dapper · CQRS · SHA-256 Audit · ESC/POS</p>
+            <p class="tags">.NET 10 · C# 13 · WinForms · SQLite WAL · Dapper · CQRS · Transactional Outbox · DPAPI · SHA-256 Audit · ESC/POS</p>
             <div class="feature-actions">
               <a class="btn btn-outline btn-sm" href="work/ammar-pos.html" data-i18n-html="pos.btn.case">Inspect all 13 screens &amp; benchmarks <span class="btn-arrow" aria-hidden="true">→</span></a>
             </div>
@@ -289,11 +291,11 @@
             <div class="preview-frame" data-gallery>
               <div class="preview-bar mono">
                 <span class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="preview-url">AMMAR POS v0.3.5 — هيما كباب (Live Production)</span>
+                <span class="preview-url">AMMAR POS — هيما كباب (Live Production)</span>
                 <a class="preview-open" href="work/ammar-pos.html">13 Screens →</a>
               </div>
               <div class="gallery-stage" style="border-radius:0;">
-                <img class="preview-img" data-gallery-img src="assets/img/pos/01-dashboard.jpg" alt="AMMAR POS v0.3.5 live production dashboard showing weekly sales chart, category breakdown, drawer balance, and stock alerts" loading="lazy" />
+                <img class="preview-img" data-gallery-img src="assets/img/pos/01-dashboard.jpg" alt="AMMAR POS live production dashboard showing weekly sales chart, category breakdown, drawer balance, and stock alerts" loading="lazy" />
                 <span class="gallery-zoom-hint">Zoom ↗</span>
               </div>
               <div class="preview-switcher" role="tablist" aria-label="Quick preview AMMAR POS screens">
@@ -335,12 +337,12 @@
 
           <article class="mini-card reveal">
             <div class="mini-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 10h16M9 14h6"/></svg>
             </div>
-            <h3 class="mini-title" data-i18n="mini.2.title">Skin Cancer Detection API</h3>
-            <p class="mini-desc" data-i18n="mini.2.desc">Graduation project graded Excellent: JWT + RBAC REST API bridging a .NET frontend to a Python ML model for image upload, preprocessing, and inference.</p>
-            <p class="mini-tags">ASP.NET Core · EF Core · JWT · Python ML</p>
-            <a class="mini-link" href="https://github.com/abdallah116294/Skin-Cancer-Project" target="_blank" rel="noopener" data-i18n-html="mini.2.link">View project <span aria-hidden="true">↗</span></a>
+            <h3 class="mini-title" data-i18n="mini.2.title">Accounts System (Foundation MVP)</h3>
+            <p class="mini-desc" data-i18n="mini.2.desc">Clean Architecture .NET 10 desktop financial ledger MVP: dual-currency (EGP/USD) daily entry, Accountant/Manager audit separation, and zero-default-credential first-run setup.</p>
+            <p class="mini-tags">.NET 10 · C# · WinForms · SQLite · Clean Architecture</p>
+            <a class="mini-link" href="#contact" data-i18n-html="mini.2.link">Request walkthrough <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="mini-card reveal">
@@ -387,7 +389,7 @@
             <p class="timeline-company">Araib</p>
             <ul class="timeline-list">
               <li data-i18n-html="exp.1.b1">Building scalable RESTful APIs and business modules across a <strong>multi-tenant, multi-branch POS platform</strong> — Sales, Inventory, Accounting, Promotions, and Loyalty.</li>
-              <li data-i18n-html="exp.1.b2">Integrated the <strong>Moyasar payment gateway</strong> end-to-end: service-layer adapters, API contracts, webhook/callback validation, and complete payment-flow testing.</li>
+              <li data-i18n-html="exp.1.b2">Integrated the <strong>Moyasar payment gateway</strong> end-to-end (service-layer adapters, API contracts, webhook/callback validation) and built a <strong>Windows Service thermal print-agent bridge</strong> for local receipt/kitchen printing.</li>
               <li data-i18n-html="exp.1.b3">Shipping <strong>Subscription, Subscription Plan, and Payment</strong> modules; resolving production issues and optimizing queries across <strong>PostgreSQL, Dapper, and EF Core</strong> workflows.</li>
             </ul>
           </li>
@@ -397,8 +399,8 @@
             <h3 class="timeline-role" data-i18n="exp.2.role">Back End Developer</h3>
             <p class="timeline-company" data-i18n="exp.2.company">Automac for Industrial Solutions</p>
             <ul class="timeline-list">
-              <li data-i18n-html="exp.2.b1">Designed and delivered the <strong>backend architecture for WinForms desktop applications</strong> in C#/.NET — secure APIs, service layers, and maintainable business logic.</li>
-              <li data-i18n-html="exp.2.b2">Architected and tuned <strong>SQL Server schemas, indexes, and high-performance queries</strong> for reliable, business-critical desktop operations.</li>
+              <li data-i18n-html="exp.2.b1">Built <strong>C#/.NET desktop HMI and kiosk backends</strong> (WinForms &amp; WPF) including <strong>Siemens S7 PLC communication utilities</strong> and unit-tested hardware mock harnesses.</li>
+              <li data-i18n-html="exp.2.b2">Architected and tuned <strong>SQL Server schemas, covering indexes, and high-performance queries</strong> for reliable, business-critical industrial and desktop operations.</li>
             </ul>
           </li>
 
@@ -434,11 +436,11 @@
           </div>
           <div class="skill-card reveal">
             <h3 data-i18n="skills.c3">Architecture</h3>
-            <div class="skill-tags"><span class="skill">Clean Architecture</span><span class="skill">CQRS</span><span class="skill">Multi-tenancy</span><span class="skill">Repository Pattern</span><span class="skill">SOLID</span><span class="skill">DI / IoC</span></div>
+            <div class="skill-tags"><span class="skill">Clean Architecture</span><span class="skill">CQRS</span><span class="skill">Transactional Outbox</span><span class="skill">Multi-tenancy</span><span class="skill">Repository Pattern</span><span class="skill">SOLID</span><span class="skill">DI / IoC</span></div>
           </div>
           <div class="skill-card reveal">
             <h3 data-i18n="skills.c4">Databases</h3>
-            <div class="skill-tags"><span class="skill">SQL Server</span><span class="skill">PostgreSQL</span><span class="skill">SQLite</span><span class="skill">Schema design</span><span class="skill">Indexing</span><span class="skill">Query tuning</span><span class="skill">Stored procedures</span></div>
+            <div class="skill-tags"><span class="skill">SQL Server</span><span class="skill">PostgreSQL</span><span class="skill">SQLite WAL</span><span class="skill">Schema design</span><span class="skill">Covering indexes</span><span class="skill">Query tuning</span><span class="skill">Stored procedures</span></div>
           </div>
           <div class="skill-card reveal">
             <h3 data-i18n="skills.c5">Testing</h3>
@@ -446,11 +448,11 @@
           </div>
           <div class="skill-card reveal">
             <h3 data-i18n="skills.c6">Security &amp; integrations</h3>
-            <div class="skill-tags"><span class="skill">JWT + refresh rotation</span><span class="skill">ASP.NET Identity</span><span class="skill">RBAC</span><span class="skill">Permission-based access</span><span class="skill">Audit logging</span><span class="skill">Rate limiting</span><span class="skill">Moyasar</span><span class="skill">FCM</span></div>
+            <div class="skill-tags"><span class="skill">JWT + refresh rotation</span><span class="skill">ASP.NET Identity</span><span class="skill">RBAC</span><span class="skill">Windows DPAPI</span><span class="skill">SHA-256 audit logs</span><span class="skill">Rate limiting</span><span class="skill">Moyasar</span><span class="skill">Telegram Bot API</span><span class="skill">FCM</span></div>
           </div>
           <div class="skill-card reveal">
             <h3 data-i18n="skills.c7">Desktop &amp; tooling</h3>
-            <div class="skill-tags"><span class="skill">WinForms (RTL Arabic)</span><span class="skill">ESC/POS printing</span><span class="skill">Git</span><span class="skill">GitHub Actions</span><span class="skill">Visual Studio</span><span class="skill">Rider</span><span class="skill">Postman</span><span class="skill">Swagger / OpenAPI</span></div>
+            <div class="skill-tags"><span class="skill">WinForms (RTL Arabic)</span><span class="skill">WPF</span><span class="skill">Windows Services</span><span class="skill">ESC/POS printing</span><span class="skill">Git</span><span class="skill">GitHub Actions</span><span class="skill">Visual Studio</span><span class="skill">Rider</span><span class="skill">OpenAPI</span></div>
           </div>
           <div class="skill-card reveal">
             <h3 data-i18n="skills.c8">CS core</h3>
@@ -590,7 +592,7 @@
             </div>
             <div class="principle">
               <span class="principle-num mono">02</span>
-              <div><strong data-i18n="prin.2.t">Tests are the contract</strong><p data-i18n="prin.2.d">If it matters in production, it gets a test. 1,270 passing tests across both flagship systems so far.</p></div>
+              <div><strong data-i18n="prin.2.t">Tests are the contract</strong><p data-i18n="prin.2.d">If it matters in production, it gets a test. 1,488 passing tests across both flagship systems so far.</p></div>
             </div>
             <div class="principle">
               <span class="principle-num mono">03</span>
