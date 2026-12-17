@@ -3204,6 +3204,7 @@ html[dir="rtl"] .to-top {
   body.cv-page {
     background: #fff;
     font-family: Arial, Helvetica, sans-serif !important;
+    text-rendering: auto !important;
   }
 
   body.cv-page *,
